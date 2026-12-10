@@ -63,7 +63,14 @@ class JellyfinLibraryProvider(backend.LibraryProvider):
                     if track.get('Type') == 'Audio'
                 ]
 
-                contents = sorted(contents, key=lambda k: (k.disc_no, k.track_no, k.name))
+                contents = sorted(
+                    contents,
+                    key=lambda k: (
+                        k.disc_no if k.disc_no is not None else 0,
+                        k.track_no if k.track_no is not None else 0,
+                        k.name or "",
+                    ),
+                )
 
             elif uri.startswith('jellyfin:artist:') and len(parts) == 3:
                 artist_id = parts[-1]
